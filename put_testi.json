@@ -1,0 +1,19 @@
+{
+ "slug": "opzioni-put",
+ "tipo": "conti",
+ "titolo": "Opzioni put: a volte la scelta prudente è stare fermi",
+ "breve": "Si incassa un premio e in cambio si accetta il rischio di un crollo.",
+ "pezzo": [
+  "## Come funziona",
+  "Chi vende una put incassa subito un premio. In cambio, se l'indice S&P 500 scende sotto un certo livello, paga la differenza. È un po' come fare l'assicuratore: tanti piccoli incassi e, ogni tanto, un danno grosso.",
+  "Questa versione è prudente. Non usa la leva, vende una put circa il 5% sotto l'indice e lo fa solo quando l'indice sta sopra la sua media degli ultimi 200 giorni.",
+  "Il conto parte da 10.000 dollari finti il 23 dicembre 2026. Quel giorno l'indice era appena sotto la media, quindi la regola è rimasta fuori. Finché non vende, il conto riceve solo interessi.",
+  "## Che cosa dice il passato",
+  "Nella prova storica la versione prudente ha reso circa il 4,7% l'anno, ma circa 3 punti venivano dagli interessi. La perdita massima è stata di circa il 12%.",
+  "Comprare e tenere l'indice avrebbe reso di più, passando però per cali fino al 54%.",
+  "I premi sono stimati con una formula: non sono prezzi di borsa.",
+  "## Il giudizio di oggi",
+  "Non è una macchina da soldi. Riduce gli scossoni, ma rinuncia a una parte del guadagno. E un crollo improvviso può comunque far male."
+ ],
+ "passato": "circa +4,7% l'anno, meno del solo indice."
+}
