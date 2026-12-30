@@ -5,11 +5,14 @@ const SEZ=[['finanza','Finanza',['Trading','Opzioni','Risparmio','Crypto','Econo
 const VECCHIE={libri:['cultura','Libri'],cinema:['cultura','Cinema'],manga:['cultura','Manga'],videogiochi:['cultura','Videogiochi'],storia:['cultura','Storia'],ai:['scienza','AI']};
 const M='gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre'.split(' ');
 const e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+// Nel testo: **grassetto** e [parole](id-articolo) per i link interni.
+const puro=s=>String(s??'').replace(/\*\*/g,'').replace(/\[([^\]]+)\]\([a-z0-9-]+\)/g,'$1');
+const ricco=(s,ha)=>e(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\[([^\]]+)\]\(([a-z0-9-]+)\)/g,(m,t,i)=>ha(i)?`<a href="../${i}/index.html">${t}</a>`:t);
 const dt=d=>{const[y,m,g]=String(d).split('-');return e(+g+' '+(M[m-1]||'')+' '+y)};
 const st=t=>{const c=T[t]||['#111','#fff'];return`style="--c:${c[0]};--k:${c[1]}"`};
 const vid=v=>/^[\w.-]+\.mp4$/.test(v||'')?v:'';
 const pul=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-const nudo=a=>[a.titolo,a.sommario,a.tema,a.html?a.html.replace(/<[^>]*>|&[#\w]+;/g,' '):(a.corpo||[]).join(' ')].join(' ');
+const nudo=a=>[a.titolo,a.sommario,a.tema,a.html?a.html.replace(/<[^>]*>|&[#\w]+;/g,' '):puro((a.corpo||[]).join(' '))].join(' ');
 const parole=a=>[...new Set(pul(nudo(a)).match(/[a-z0-9]+(?:[.,][0-9]+)*/g)||[])].filter(x=>x.length>2||/\d/.test(x)||['ai','a','b'].includes(x));
 const sezDi=t=>(SEZ.find(s=>s[2].includes(t))||[''])[0];
 // Articoli collegati: prima stesso tema, poi stessa sezione, poi parole in comune poco usate altrove.
@@ -79,8 +82,9 @@ function genera(nuovi,vecchi,fisse,x0){
  const add=(p,t,d,b,s,f)=>O[p]=pag(p,t,d,b,s,seg,X,f);
  const voce=(v,u)=>{const h=/^[a-z0-9-]+$/.test(v.articolo||'')&&A.some(a=>a.id==v.articolo)?`articoli/${v.articolo}/`:v.pagina=='diario/operazioni'||v.pagina=='risultati'?'risultati/':X.registri.some(q=>'risultati/'+q.slug==v.pagina)?v.pagina+'/':v.pagina=='libro'?'libro/':'';return`<li><b>${e(v.titolo)}</b> ${e(v.testo)}${h?` <a href="${u}${h}index.html">Leggi</a>`:''}</li>`};
  for(const a of A){const v=vid(a.video),old=!!a.html,vv=[a.video,...(Array.isArray(a.altri)?a.altri:[])].map(vid).filter(Boolean);
-  let c=old?`<p class="nota">Articolo del ${dt(a.data)}, dall'archivio di FinanzAI. Prezzi, tassi e rendimenti sono di allora e non sono stati ricontrollati.</p>`+a.html:(a.corpo||[]).map(p=>String(p).startsWith('## ')?`<h2>${e(p.slice(3))}</h2>`:`<p>${e(p)}</p>`).join('');
+  let c=old?`<p class="nota">Articolo del ${dt(a.data)}, dall'archivio di FinanzAI. Prezzi, tassi e rendimenti sono di allora e non sono stati ricontrollati.</p>`+a.html:(a.corpo||[]).map(p=>String(p).startsWith('## ')?`<h2>${e(p.slice(3))}</h2>`:`<p>${ricco(p,i=>i!=a.id&&A.some(x=>x.id==i))}</p>`).join('');
   if(!old&&a.fonti?.length)c+='<h2>Fonti</h2><ul>'+a.fonti.map(f=>/^https:\/\//.test(f.u||'')?`<li><a href="${e(f.u)}">${e(f.t)}</a></li>`:`<li>${e(f.t)}</li>`).join('')+'</ul>';
+  if(!old)c+='<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@type':'Article',headline:a.titolo,description:a.sommario,datePublished:a.data,dateModified:a.aggiornato||a.data,inLanguage:'it',articleSection:a.tema,author:{'@type':'Person',name:'Sergio Sollazzo'},publisher:{'@type':'Organization',name:'Melting Post'},...(X.base?{mainEntityOfPage:X.base+'articoli/'+a.id+'/'}:{})}).replace(/</g,'\\u003c')+'</'+'script>';
   const sez=(SEZ.find(s=>s[2].includes(a.tema))||[''])[0],al=vicini(a,A,3);
   add(`articoli/${a.id}/index.html`,a.titolo,a.sommario,`<div class="top" ${st(a.tema)}><div class="w"><p class="meta">${e(a.tema)}, ${dt(a.data)}</p><h1>${e(a.titolo)}</h1><p>${e(a.sommario)}</p><p class="firma">di Sergio Sollazzo${old?'':', con l’aiuto dell’AI per dati e bozza'}</p></div></div><div class="w pezzo${v?' col':''}"><article>${c}${COND}</article>${v?`<aside>${vv.map(x=>`<video controls playsinline preload="none" poster="../../video/${x.replace(/mp4$/,'jpg')}" src="../../video/${x}"></video>`).join('')}</aside>`:''}</div><h2 class="w sez">Leggi anche</h2><div class="w grid">${al.map(x=>card(x,'../../')).join('')}</div>`,sez,v&&'video/'+v.replace(/mp4$/,'jpg'))}
  const p=L[0]||A[0],ha=id=>L.some(a=>a.id==id),rub=(t,d,id)=>{const x=`<h2>${t}</h2><p>${d}</p>`;return ha(id)?`<a href="articoli/${id}/index.html">${x}</a>`:`<div>${x}</div>`};
