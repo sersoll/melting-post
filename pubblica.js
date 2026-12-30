@@ -1,0 +1,17 @@
+// Uso: node pubblica.js <cartella del ramo main> <articoli.txt> <diario.txt> <registri.txt> <pagine.txt>
+// I .txt sono le esportazioni db_list (as_file) della redazione. Scrive le pagine nel ramo main e le controlla.
+const fs=require('fs'),path=require('path'),G=require('./genera.js'),BASE='https://sersoll.github.io/melting-post/';
+const [,,S,...F]=process.argv,stop=m=>{console.error('NON PUBBLICARE: '+m);process.exit(1)};
+if(!S||F.length!=4||!fs.existsSync(S+'/index.html'))stop('argomenti o cartella sbagliati');
+const J=p=>JSON.parse(fs.readFileSync(path.join(__dirname,p))),leggi=f=>fs.readFileSync(f,'utf8').split('\n').filter(r=>r.trim()).map(r=>{try{return JSON.parse(r)}catch{stop('riga illeggibile in '+f)}}).filter(d=>d.id&&d.data).map(d=>({...d.data,id:d.id}));
+const [tutti,diario,registri,pagine]=F.map(leggi),L=tutti.filter(a=>a.pubblicato===true);
+for(const a of L)if(!a.titolo||!a.sommario||!Array.isArray(a.corpo)||!/^\d{4}-\d\d-\d\d$/.test(a.data||'')||!/^[a-z0-9-]+$/.test(a.id))stop('articolo incompleto '+a.id);
+const prima=fs.readdirSync(S+'/articoli').length,vecchi=J('archivio.json');
+if(L.length+vecchi.length<prima-1)stop(`gli articoli scenderebbero da ${prima} a ${L.length+vecchi.length}`);
+if(!diario.length||!registri.length)stop('diario o registri vuoti');
+for(const a of L)for(const v of[a.video,...(a.altri||[])])if(v&&!fs.existsSync(S+'/video/'+v)){console.error('video mancante, tolto: '+v);if(a.video==v)delete a.video;else a.altri=a.altri.filter(x=>x!=v)}
+const O=G(L,vecchi,J('pagine.json'),{diario,registri,libro:pagine.find(x=>x.tipo=='libro')||null,base:BASE});
+for(const p in O){fs.mkdirSync(path.dirname(path.join(S,p)),{recursive:true});fs.writeFileSync(path.join(S,p),O[p])}
+const rotti=[];for(const p in O)if(p.endsWith('.html'))for(const m of O[p].matchAll(/(?:href|src|poster)="([^"#]+)"/g))if(!/^[a-z]+:/i.test(m[1])&&!fs.existsSync(path.join(S,path.dirname(p),m[1])))rotti.push(p+' -> '+m[1]);
+if(rotti.length)stop('link rotti: '+rotti.slice(0,5).join(', '));
+console.log(`OK: ${L.length} articoli nuovi, ${vecchi.length} d'archivio, ${tutti.length-L.length} bozze escluse, ${diario.length} giorni di diario`);
