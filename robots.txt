@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sersoll.github.io/melting-post/sitemap.xml
