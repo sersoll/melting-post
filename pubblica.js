@@ -10,7 +10,7 @@ const prima=fs.readdirSync(S+'/articoli').length,vecchi=J('archivio.json');
 if(L.length+vecchi.length<prima-1)stop(`gli articoli scenderebbero da ${prima} a ${L.length+vecchi.length}`);
 if(!diario.length||!registri.length)stop('diario o registri vuoti');
 for(const a of L)for(const v of[a.video,...(a.altri||[])])if(v&&!fs.existsSync(S+'/video/'+v)){console.error('video mancante, tolto: '+v);if(a.video==v)delete a.video;else a.altri=a.altri.filter(x=>x!=v)}
-const O=G(L,vecchi,J('pagine.json'),{diario,registri,libro:pagine.find(x=>x.tipo=='libro')||null,base:BASE});
+const O=G(L,vecchi,J('pagine.json'),{diario,registri,libro:pagine.find(x=>x.tipo=='libro')||null,base:BASE,lavoro:fs.existsSync(S+'/lavoro/index.html')});
 for(const p in O){fs.mkdirSync(path.dirname(path.join(S,p)),{recursive:true});fs.writeFileSync(path.join(S,p),O[p])}
 const rotti=[];for(const p in O)if(p.endsWith('.html'))for(const m of O[p].matchAll(/(?:href|src|poster)="([^"#]+)"/g))if(!/^[a-z]+:/i.test(m[1])&&!fs.existsSync(path.join(S,path.dirname(p),m[1])))rotti.push(p+' -> '+m[1]);
 if(rotti.length)stop('link rotti: '+rotti.slice(0,5).join(', '));
