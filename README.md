@@ -6,3 +6,5 @@ Ramo di servizio: genera le pagine del ramo `main`, che è il sito pubblico.
 Se stampa "NON PUBBLICARE" non si fa nessun commit.
 
 `pubblica.js` crea anche `img/a/<id>.jpg`, l'immagine di condivisione di ogni articolo (script `anteprime.py`): i file nuovi in `img/a` sono previsti e vanno pubblicati.
+
+`video_ab/`: domande, script dei video "A o B?" (v.py) e della pagina gioco (gioco.py).

@@ -1,0 +1,145 @@
+[
+ {
+  "id": "sconti",
+  "file": "14_A_o_B_sconti",
+  "colori": [
+   "#ff6b3d",
+   "#1a1033",
+   "#ffffff"
+  ],
+  "q": "Sconto del 20%.\nPoi un altro 20%.\nQuanto risparmi?",
+  "breve": "Sconto 20% + sconto 20%",
+  "A": "36%",
+  "B": "40%",
+  "ok": "A",
+  "num": "36%",
+  "perche": [
+   "100 € diventano 80 €.",
+   "Il 20% di 80 è 16.",
+   "Paghi 64 €: risparmi 36 €."
+  ]
+ },
+ {
+  "id": "centesimo",
+  "file": "15_A_o_B_centesimo",
+  "colori": [
+   "#2b1bd6",
+   "#ffffff",
+   "#ffd400"
+  ],
+  "q": "1 milione subito o 1 centesimo che raddoppia ogni giorno per 30 giorni?",
+  "breve": "Che cosa vale di più?",
+  "A": "1 milione subito",
+  "B": "1 centesimo che raddoppia",
+  "ok": "B",
+  "num": "5,3 milioni",
+  "perche": [
+   "Giorno 10: 5,12 €.",
+   "Giorno 20: 5.242 €.",
+   "Giorno 30: oltre 5,3 milioni di euro."
+  ]
+ },
+ {
+  "id": "abbonamento",
+  "file": "16_A_o_B_abbonamento",
+  "colori": [
+   "#0b3d2e",
+   "#f4f1e6",
+   "#7ce38b"
+  ],
+  "q": "Un abbonamento da 9,99 € al mese. Quanto spendi in 10 anni?",
+  "breve": "9,99 € al mese per 10 anni",
+  "A": "circa 400 €",
+  "B": "circa 1.200 €",
+  "ok": "B",
+  "num": "1.199 €",
+  "perche": [
+   "10 anni sono 120 mesi.",
+   "120 × 9,99 € fa 1.198,80 €.",
+   "E se gli abbonamenti sono tre?"
+  ]
+ },
+ {
+  "id": "compleanni",
+  "file": "17_A_o_B_compleanni",
+  "colori": [
+   "#ffd400",
+   "#111111",
+   "#c2185b"
+  ],
+  "q": "23 persone in una stanza. Almeno due nate lo stesso giorno: quanto è probabile?",
+  "breve": "23 persone, stesso compleanno",
+  "A": "circa 6%",
+  "B": "circa 51%",
+  "ok": "B",
+  "num": "50,7%",
+  "perche": [
+   "Non conti le persone, conti le coppie.",
+   "Con 23 persone le coppie sono 253.",
+   "Più di una volta su due succede."
+  ],
+  "nota": "Calcolo con 365 giorni ugualmente probabili."
+ },
+ {
+  "id": "rate",
+  "file": "18_A_o_B_rate",
+  "colori": [
+   "#00606b",
+   "#ffffff",
+   "#ffb703"
+  ],
+  "q": "Telefono da 600 €. Lo paghi in 12 rate da 55 €. Che tasso annuo è?",
+  "breve": "600 € in 12 rate da 55 €",
+  "A": "10%",
+  "B": "quasi 18%",
+  "ok": "B",
+  "num": "17,97%",
+  "perche": [
+   "Paghi 60 € in più, il 10% di 600.",
+   "Ma ogni mese restituisci una parte.",
+   "In media devi circa metà dei soldi."
+  ],
+  "nota": "Tasso annuo nominale, prima rata dopo un mese. Informazione, non consulenza finanziaria."
+ },
+ {
+  "id": "velocita",
+  "file": "19_A_o_B_velocita",
+  "colori": [
+   "#c23a15",
+   "#ffffff",
+   "#ffe08a"
+  ],
+  "q": "Andata a 60 all'ora, ritorno a 120. Qual è la velocità media?",
+  "breve": "Andata a 60, ritorno a 120",
+  "A": "80 km/h",
+  "B": "90 km/h",
+  "ok": "A",
+  "num": "80 km/h",
+  "perche": [
+   "Metti 120 km all'andata: 2 ore.",
+   "Al ritorno: 1 ora.",
+   "240 km in 3 ore fanno 80."
+  ]
+ },
+ {
+  "id": "inflazione",
+  "file": "20_A_o_B_inflazione",
+  "colori": [
+   "#5b2a86",
+   "#ffffff",
+   "#ffd400"
+  ],
+  "q": "10.000 € fermi per 10 anni. I prezzi salgono del 3% l'anno. Quanto valgono?",
+  "breve": "10.000 € fermi, prezzi +3%",
+  "A": "circa 7.400 €",
+  "B": "circa 9.700 €",
+  "ok": "A",
+  "num": "7.441 €",
+  "perche": [
+   "Sul conto leggi sempre 10.000.",
+   "Ma compri quello che oggi costa 7.441.",
+   "9.700 è il valore dopo un solo anno."
+  ],
+  "nota": "Ipotesi: inflazione costante al 3%. Informazione, non consulenza finanziaria."
+ }
+]
