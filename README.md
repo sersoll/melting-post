@@ -4,3 +4,5 @@ Ramo di servizio: genera le pagine del ramo `main`, che è il sito pubblico.
 `node put.js prezzi.txt` calcola il conto finto delle put prudenti.
 
 Se stampa "NON PUBBLICARE" non si fa nessun commit.
+
+`pubblica.js` crea anche `img/a/<id>.jpg`, l'immagine di condivisione di ogni articolo (script `anteprime.py`): i file nuovi in `img/a` sono previsti e vanno pubblicati.
