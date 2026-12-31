@@ -14,7 +14,7 @@ var m=Math.max.apply(0,V.concat(1)),z=function(q){return q==null?'?':q};
 G.forEach(function(d,i){var e=document.createElement('div'),b=document.createElement('i'),s=document.createElement('span');e.append(V[i]==null?(d<'2026-12-31'?'':'?'):V[i],b);if(V[i]==null)b.style.visibility='hidden';b.style.height=(V[i]||0)/m*85+'%';$('g').append(e);var a=J.giorni.some(function(j){return j.data==d&&j.pubblicita.length}),l=document.createElement('b');l.textContent=a?'PUB':'';s.append(+d.slice(8)+'/'+ +d.slice(5,7),l);$('d').append(s)});
 C.map(function(c,i){return[c[1],D[i]]}).sort(function(a,b){return(b[1]||0)-(a[1]||0)}).forEach(function(r){var t=$('t').insertRow();t.insertCell().textContent=r[0];t.insertCell().textContent=z(r[1])});
 // Andamento: si confrontano solo giorni interi, mai quello in corso.
-var S=V.slice(0,13).filter(function(q){return q!=null}),M=function(a){return a.reduce(function(x,y){return x+y},0)},T='';
+var S=V.slice(0,13).filter(function(q,i){return q!=null&&G[i]>'2026-12-31'}),M=function(a){return a.reduce(function(x,y){return x+y},0)},T='';
 if(S.length<2)T='È troppo presto per dire se cresce: servono almeno due giorni interi di conteggio.';
 else{var i=S[S.length-1],w=S[S.length-2];T='Ieri '+i+' visite, il giorno prima '+w+': '+(i>w?'in crescita di '+(i-w):i<w?'in calo di '+(w-i):'stabile')+'.';
 if(S.length>=6){var h=Math.min(6,Math.floor(S.length/2)),u=M(S.slice(-h)),c=M(S.slice(-2*h,-h));T+=' Ultimi '+h+' giorni: '+u+' visite, contro '+c+' nei '+h+' precedenti.'}}
