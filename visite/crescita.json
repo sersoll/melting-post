@@ -1,0 +1,40 @@
+{
+ "giorni": [
+  {
+   "data": "2026-12-30",
+   "youtube_iscritti": null,
+   "youtube_visualizzazioni": null,
+   "tiktok_follower": null,
+   "pubblicita": [
+    {
+     "canale": "youtube",
+     "cosa": "13 video"
+    },
+    {
+     "canale": "tiktok",
+     "cosa": "13 video"
+    }
+   ]
+  },
+  {
+   "data": "2026-12-31",
+   "youtube_iscritti": 180,
+   "youtube_visualizzazioni": 325,
+   "tiktok_follower": 2332,
+   "pubblicita": [
+    {
+     "canale": "youtube",
+     "cosa": "1 video (sconti)"
+    },
+    {
+     "canale": "tiktok",
+     "cosa": "1 video (sconti)"
+    },
+    {
+     "canale": "email",
+     "cosa": "4 email a redazioni"
+    }
+   ]
+  }
+ ]
+}
