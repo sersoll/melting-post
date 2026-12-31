@@ -1,24 +1,222 @@
-[{"slug":"arezzo-primavera","n":"Arezzo Primavera","camp":"Primavera 3, girone B","data":"31 dicembre 2026","tit":"Arezzo Primavera, letale con il campo aperto, meno contro chi si chiude","sotto":"Primavera 3, girone B. Cinque partite analizzate nel girone d'andata.",
-"forti":["Appena recupera palla va in verticale, con gli attaccanti già liberi dal marcatore prima del recupero.","Le due fasce lavorano bene: a destra si combina sul corto, a sinistra si attacca lo spazio.","Il pressing alto porta a errori avversari in costruzione, come nell'ultimo gol alla Cavese."],
-"punti":[{"t":"Coprire prima di perdere palla","visto":"Contro il Sorrento i due gol sono arrivati in contropiede, il secondo con un uomo in meno. Contro la Juve Stabia i due rigori sono nati da ingressi laterali in area, con il terzino lasciato solo.","prova":"Far salire un terzino alla volta e chiedere al mediano di essere già in posizione prima del cross, non dopo la palla persa."},
-{"t":"Avere un piano contro le difese basse","visto":"Quattordici dei 23 gol dell'andata sono arrivati in due partite. Contro il Sorrento molte occasioni e nessun gol, con l'Audace Cerignola 0-0.","prova":"Partite a tema contro un blocco basso: il gol vale solo dopo un cambio di lato oppure con un tiro da fuori area."},
-{"t":"Togliere i falli evitabili","visto":"Punizioni concesse dal limite anche nelle gare vinte largamente, e nervosismo quando il risultato non arriva.","prova":"Uno contro uno difensivi al limite dell'area, dove il difensore vince se rallenta l'azione senza fare fallo."}],
-"gare":[["Arezzo-Sorrento","0-2","Seconda giornata"],["Arezzo-Giugliano","6-1","Quarta giornata"],["Arezzo-Juve Stabia","2-3",""],["Arezzo-Audace Cerignola","0-0",""],["Arezzo-Cavese","8-0","Undicesima giornata. Mancano circa 13 minuti della ripresa"]],"limite":"Cinque partite su undici del girone d'andata."},
-{"slug":"novara-primavera","n":"Novara Primavera","camp":"Primavera 3, girone A","data":"31 dicembre 2026","tit":"Novara Primavera, si ricompone in fretta ma in vantaggio si abbassa troppo","sotto":"Primavera 3, girone A. Tre partite analizzate nel girone d'andata.",
-"forti":["Quando perde palla torna presto dietro la linea del pallone e chiude il centro con il 4-5-1.","I traversoni dalle fasce verso il secondo palo sono la soluzione più frequente e pericolosa.","Contro l'Arzignano ha difeso il vantaggio in dieci per quasi 70 minuti, lasciando sempre un uomo alto."],
-"punti":[{"t":"Alternare la salita dei terzini","visto":"Contro la Carrarese, quando i terzini salivano insieme, i due centrali faticavano a coprire tutta la larghezza del campo.","prova":"Se sale un terzino, l'altro resta stretto accanto ai centrali. Da provare in partitella, premiando chi riparte nel corridoio vuoto."},
-{"t":"Difendere il vantaggio qualche metro più avanti","visto":"Dopo l'1-0 con il Trento la squadra è arretrata fino alla propria area e ha subito il pareggio. Con l'Arzignano, nella ripresa, sono aumentati cross e falli al limite.","prova":"A ogni respinta la linea sale insieme di dieci metri. E due o tre possessi lunghi, anche semplici, per far passare il momento difficile."},
-{"t":"Leggere i tagli sul lato lontano","visto":"I tagli alle spalle della difesa, sul lato lontano dalla palla, non sono sempre stati letti in tempo.","prova":"Lavoro sui cross con l'attaccante che parte dietro il terzino lontano: prima lo sguardo all'uomo, poi alla palla."}],
-"gare":[["Novara-Arzignano Valchiampo","2-1","Terza giornata, in dieci dal 23' del primo tempo"],["Novara-Trento","1-1",""],["Novara-Carrarese","","Analizzata per il gioco, risultato non riportato"]],"limite":"Tre partite su undici del girone d'andata."},
-{"slug":"carrarese-primavera","n":"Carrarese Primavera","camp":"Primavera 3, girone A","data":"31 dicembre 2026","tit":"Carrarese Primavera, recupera alto e attacca subito: il rischio è il primo pallone che passa","sotto":"Primavera 3, girone A. Analisi di Pergolettese-Carrarese 0-6, prima giornata.",
-"forti":["Il lancio improvviso alle spalle dei difensori è l'arma principale: da lì sono nati almeno tre dei sei gol.","Il primo pressing è coordinato e recupera molti palloni in zona alta.","Nei primi secondi dopo la palla persa tutta la zona vicina aggredisce il portatore."],
-"punti":[{"t":"Preparare la copertura quando il pressing viene saltato","visto":"Anche nel 6-0 tre lanci immediati hanno superato la prima aggressione e aperto un contropiede centrale. Ha rimediato il portiere in uscita.","prova":"Tre uomini, i due centrali e il mediano, con un riferimento assegnato prima che l'azione finisca. Poi la partitella parte da un lancio alle loro spalle."},
-{"t":"Più pulizia nel possesso lungo","visto":"Quando l'azione si allungava è comparsa qualche imprecisione nel palleggio.","prova":"Possesso in spazi stretti con l'obbligo di cambiare lato: servirà contro chi decide di aspettare basso."},
-{"t":"Aggredire senza fallo","visto":"La riaggressione alta porta con sé il rischio di falli inutili.","prova":"Lavorare sull'angolo di corsa: il primo uomo indirizza verso la linea laterale, il secondo prende la palla."}],
-"gare":[["Pergolettese-Carrarese","0-6","Prima giornata"]],"limite":"Una sola partita, giocata all'inizio della stagione: oggi la squadra può essere cambiata."},
-{"slug":"folgore-caratese-primavera","n":"Folgore Caratese Primavera","camp":"Primavera 4, girone A","data":"31 dicembre 2026","tit":"Folgore Caratese Primavera, costruzione ordinata e tre cose da mettere al sicuro","sotto":"Primavera 4, girone A. Analisi di Folgore Caratese-Treviso 2-1.",
-"forti":["Costruisce dal basso con ordine, con i centrali larghi e il mediano che si abbassa a ricevere.","I tre centrocampisti stanno su altezze diverse e danno sempre un passaggio in avanti.","Le mezzali arrivano in area al momento giusto, come nell'azione del 2-1."],
-"punti":[{"t":"Proteggere lo spazio dietro i terzini","visto":"I terzini accompagnano molto. Quando la palla si perde, il lato lontano resta scoperto.","prova":"Il terzino opposto alla palla resta stretto finché l'azione non è conclusa."},
-{"t":"Avere un'uscita di sicurezza sotto pressione","visto":"Alcuni palloni persi in uscita, quando l'avversario alza il pressing.","prova":"Un segnale concordato per saltare il primo passaggio e giocare lungo sul lato già preparato, con due uomini vicini alla seconda palla."},
-{"t":"Gestire meglio il finale in vantaggio","visto":"Negli ultimi minuti sono arrivate scelte frettolose, e sui cross la linea difensiva si è abbassata molto.","prova":"Partitelle di otto minuti che partono da 1-0: chi è avanti deve completare un certo numero di passaggi nella metà campo avversaria."}],
-"gare":[["Folgore Caratese-Treviso","2-1",""]],"limite":"Una sola partita: sono indicazioni da verificare, non giudizi definitivi."}]
+[
+ {
+  "slug": "arezzo-primavera",
+  "n": "Arezzo Primavera",
+  "camp": "Primavera 3, girone B",
+  "data": "31 dicembre 2026",
+  "tit": "Arezzo Primavera, letale con il campo aperto, meno contro chi si chiude",
+  "sotto": "Primavera 3, girone B. Cinque partite analizzate nel girone d'andata.",
+  "forti": [
+   "Appena recupera palla va in verticale, con gli attaccanti già liberi dal marcatore prima del recupero.",
+   "Le due fasce lavorano bene: a destra si combina sul corto, a sinistra si attacca lo spazio.",
+   "Il pressing alto porta a errori avversari in costruzione, come nell'ultimo gol alla Cavese."
+  ],
+  "punti": [
+   {
+    "t": "Coprire prima di perdere palla",
+    "visto": "Contro il Sorrento i due gol sono arrivati in contropiede, il secondo con un uomo in meno. Contro la Juve Stabia i due rigori sono nati da ingressi laterali in area, con il terzino lasciato solo.",
+    "prova": "Far salire un terzino alla volta e chiedere al mediano di essere già in posizione prima del cross, non dopo la palla persa."
+   },
+   {
+    "t": "Avere un piano contro le difese basse",
+    "visto": "Quattordici dei 23 gol dell'andata sono arrivati in due partite. Contro il Sorrento molte occasioni e nessun gol, con l'Audace Cerignola 0-0.",
+    "prova": "Partite a tema contro un blocco basso: il gol vale solo dopo un cambio di lato oppure con un tiro da fuori area."
+   },
+   {
+    "t": "Togliere i falli evitabili",
+    "visto": "Punizioni concesse dal limite anche nelle gare vinte largamente, e nervosismo quando il risultato non arriva.",
+    "prova": "Uno contro uno difensivi al limite dell'area, dove il difensore vince se rallenta l'azione senza fare fallo."
+   }
+  ],
+  "gare": [
+   [
+    "Arezzo-Sorrento",
+    "0-2",
+    "Seconda giornata"
+   ],
+   [
+    "Arezzo-Giugliano",
+    "6-1",
+    "Quarta giornata"
+   ],
+   [
+    "Arezzo-Juve Stabia",
+    "2-3",
+    ""
+   ],
+   [
+    "Arezzo-Audace Cerignola",
+    "0-0",
+    ""
+   ],
+   [
+    "Arezzo-Cavese",
+    "8-0",
+    "Undicesima giornata. Mancano circa 13 minuti della ripresa"
+   ]
+  ],
+  "limite": "Cinque partite su undici del girone d'andata."
+ },
+ {
+  "slug": "novara-primavera",
+  "n": "Novara Primavera",
+  "camp": "Primavera 3, girone A",
+  "data": "31 dicembre 2026",
+  "tit": "Novara Primavera, si ricompone in fretta ma in vantaggio si abbassa troppo",
+  "sotto": "Primavera 3, girone A. Tre partite analizzate nel girone d'andata.",
+  "forti": [
+   "Quando perde palla torna presto dietro la linea del pallone e chiude il centro con il 4-5-1.",
+   "I traversoni dalle fasce verso il secondo palo sono la soluzione più frequente e pericolosa.",
+   "Contro l'Arzignano ha difeso il vantaggio in dieci per quasi 70 minuti, lasciando sempre un uomo alto."
+  ],
+  "punti": [
+   {
+    "t": "Alternare la salita dei terzini",
+    "visto": "Contro la Carrarese, quando i terzini salivano insieme, i due centrali faticavano a coprire tutta la larghezza del campo.",
+    "prova": "Se sale un terzino, l'altro resta stretto accanto ai centrali. Da provare in partitella, premiando chi riparte nel corridoio vuoto."
+   },
+   {
+    "t": "Difendere il vantaggio qualche metro più avanti",
+    "visto": "Dopo l'1-0 con il Trento la squadra è arretrata fino alla propria area e ha subito il pareggio. Con l'Arzignano, nella ripresa, sono aumentati cross e falli al limite.",
+    "prova": "A ogni respinta la linea sale insieme di dieci metri. E due o tre possessi lunghi, anche semplici, per far passare il momento difficile."
+   },
+   {
+    "t": "Leggere i tagli sul lato lontano",
+    "visto": "I tagli alle spalle della difesa, sul lato lontano dalla palla, non sono sempre stati letti in tempo.",
+    "prova": "Lavoro sui cross con l'attaccante che parte dietro il terzino lontano: prima lo sguardo all'uomo, poi alla palla."
+   }
+  ],
+  "gare": [
+   [
+    "Novara-Arzignano Valchiampo",
+    "2-1",
+    "Terza giornata, in dieci dal 23' del primo tempo"
+   ],
+   [
+    "Novara-Trento",
+    "1-1",
+    ""
+   ],
+   [
+    "Novara-Carrarese",
+    "",
+    "Analizzata per il gioco, risultato non riportato"
+   ]
+  ],
+  "limite": "Tre partite su undici del girone d'andata."
+ },
+ {
+  "slug": "carrarese-primavera",
+  "n": "Carrarese Primavera",
+  "camp": "Primavera 3, girone A",
+  "data": "31 dicembre 2026",
+  "tit": "Carrarese Primavera, recupera alto e attacca subito: il rischio è il primo pallone che passa",
+  "sotto": "Primavera 3, girone A. Analisi di Pergolettese-Carrarese 0-6, prima giornata.",
+  "forti": [
+   "Il lancio improvviso alle spalle dei difensori è l'arma principale: da lì sono nati almeno tre dei sei gol.",
+   "Il primo pressing è coordinato e recupera molti palloni in zona alta.",
+   "Nei primi secondi dopo la palla persa tutta la zona vicina aggredisce il portatore."
+  ],
+  "punti": [
+   {
+    "t": "Preparare la copertura quando il pressing viene saltato",
+    "visto": "Anche nel 6-0 tre lanci immediati hanno superato la prima aggressione e aperto un contropiede centrale. Ha rimediato il portiere in uscita.",
+    "prova": "Tre uomini, i due centrali e il mediano, con un riferimento assegnato prima che l'azione finisca. Poi la partitella parte da un lancio alle loro spalle."
+   },
+   {
+    "t": "Più pulizia nel possesso lungo",
+    "visto": "Quando l'azione si allungava è comparsa qualche imprecisione nel palleggio.",
+    "prova": "Possesso in spazi stretti con l'obbligo di cambiare lato: servirà contro chi decide di aspettare basso."
+   },
+   {
+    "t": "Aggredire senza fallo",
+    "visto": "La riaggressione alta porta con sé il rischio di falli inutili.",
+    "prova": "Lavorare sull'angolo di corsa: il primo uomo indirizza verso la linea laterale, il secondo prende la palla."
+   }
+  ],
+  "gare": [
+   [
+    "Pergolettese-Carrarese",
+    "0-6",
+    "Prima giornata"
+   ]
+  ],
+  "limite": "Una sola partita, giocata all'inizio della stagione: oggi la squadra può essere cambiata."
+ },
+ {
+  "slug": "folgore-caratese-primavera",
+  "n": "Folgore Caratese Primavera",
+  "camp": "Primavera 4, girone A",
+  "data": "31 dicembre 2026",
+  "tit": "Folgore Caratese Primavera, costruzione ordinata e tre cose da mettere al sicuro",
+  "sotto": "Primavera 4, girone A. Analisi di Folgore Caratese-Treviso 2-1.",
+  "forti": [
+   "Costruisce dal basso con ordine, con i centrali larghi e il mediano che si abbassa a ricevere.",
+   "I tre centrocampisti stanno su altezze diverse e danno sempre un passaggio in avanti.",
+   "Le mezzali arrivano in area al momento giusto, come nell'azione del 2-1."
+  ],
+  "punti": [
+   {
+    "t": "Proteggere lo spazio dietro i terzini",
+    "visto": "I terzini accompagnano molto. Quando la palla si perde, il lato lontano resta scoperto.",
+    "prova": "Il terzino opposto alla palla resta stretto finché l'azione non è conclusa."
+   },
+   {
+    "t": "Avere un'uscita di sicurezza sotto pressione",
+    "visto": "Alcuni palloni persi in uscita, quando l'avversario alza il pressing.",
+    "prova": "Un segnale concordato per saltare il primo passaggio e giocare lungo sul lato già preparato, con due uomini vicini alla seconda palla."
+   },
+   {
+    "t": "Gestire meglio il finale in vantaggio",
+    "visto": "Negli ultimi minuti sono arrivate scelte frettolose, e sui cross la linea difensiva si è abbassata molto.",
+    "prova": "Partitelle di otto minuti che partono da 1-0: chi è avanti deve completare un certo numero di passaggi nella metà campo avversaria."
+   }
+  ],
+  "gare": [
+   [
+    "Folgore Caratese-Treviso",
+    "2-1",
+    ""
+   ]
+  ],
+  "limite": "Una sola partita: sono indicazioni da verificare, non giudizi definitivi."
+ },
+ {
+  "slug": "ravenna-primavera",
+  "n": "Ravenna Primavera",
+  "camp": "Primavera 4, girone A",
+  "data": "31 dicembre 2026",
+  "tit": "Ravenna Primavera, veloce in verticale, con un margine sulle palle inattive",
+  "sotto": "Primavera 4, girone A. Analisi di Ravenna-Treviso 4-3, nona giornata.",
+  "forti": [
+   "Appena recupera palla cerca subito la profondità, con gli attaccanti già liberi sul lato opposto.",
+   "I tre centrocampisti stanno su altezze diverse e chiudono lo spazio davanti alla difesa.",
+   "Sulle fasce raddoppia con puntualità e, persa palla, aggredisce nei primi secondi."
+  ],
+  "punti": [
+   {
+    "t": "Proteggere lo spazio dietro i terzini",
+    "visto": "I terzini accompagnano spesso l'azione. Quando la palla si perde, il lato lontano resta scoperto e la squadra deve correre all'indietro.",
+    "prova": "Se sale un terzino, l'altro resta stretto accanto ai centrali finché l'azione non è conclusa."
+   },
+   {
+    "t": "Uscire meglio quando gli avversari pressano",
+    "visto": "Con gli scarichi corti chiusi la costruzione diventa difficile e si ricorre al lancio lungo.",
+    "prova": "Preparare il lancio invece di subirlo: un segnale concordato, un lato scelto prima e due uomini pronti sulla seconda palla."
+   },
+   {
+    "t": "Lavorare sulle palle inattive",
+    "lab": "Che cosa dice la cronaca.", "visto": "Secondo Sprint e Sport i tre gol del Treviso sono nati da due calci d'angolo e da una punizione diretta. Nel video ho notato che la linea difensiva tende a schiacciarsi verso la porta sui cross.",
+    "prova": "Compiti scritti per ogni angolo a sfavore, soprattutto sulla sponda e sulla seconda palla in area, e la linea che sale insieme appena il pallone esce."
+   }
+  ],
+  "gare": [
+   [
+    "Ravenna-Treviso",
+    "4-3",
+    "Nona giornata, 28 novembre 2026"
+   ]
+  ],
+  "limite": "Una sola partita: sono indicazioni da verificare, non giudizi definitivi."
+ }
+]

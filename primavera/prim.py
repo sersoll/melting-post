@@ -12,7 +12,7 @@ SVG='<svg viewBox="0 0 150 214" role="img" aria-label="Schema del 4-3-3 in attac
 righe=''
 for q in D:
     s,n=q['slug'],q['n']
-    punti=''.join(f'<div class="punto"><h3>{e(p["t"])}</h3><p><strong>Che cosa ho visto.</strong> {e(p["visto"])}</p><p><strong>Che cosa proverei.</strong> {e(p["prova"])}</p></div>' for p in q['punti'])
+    punti=''.join(f'<div class="punto"><h3>{e(p["t"])}</h3><p><strong>{e(p.get("lab","Che cosa ho visto."))}</strong> {e(p["visto"])}</p><p><strong>Che cosa proverei.</strong> {e(p["prova"])}</p></div>' for p in q['punti'])
     gare=''.join(f'<tr><td>{e(a)}</td><td>{e(b)}</td><td>{e(c)}</td></tr>' for a,b,c in q['gare'])
     u=q.get('ultima');ult=''
     if u: ult=f'<section class="w blocco"><h2>{e(u["t"])}</h2><div class="testo"><p>{e(u["sintesi"])}</p><ul>{"".join("<li>"+e(x)+"</li>" for x in u["note"])}</ul></div></section>'
