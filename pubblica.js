@@ -12,6 +12,8 @@ if(!diario.length||!registri.length)stop('diario o registri vuoti');
 for(const a of L)for(const v of[a.video,...(a.altri||[])])if(v&&!fs.existsSync(S+'/video/'+v)){console.error('video mancante, tolto: '+v);if(a.video==v)delete a.video;else a.altri=a.altri.filter(x=>x!=v)}
 const O=G(L,vecchi,J('pagine.json'),{diario,registri,libro:pagine.find(x=>x.tipo=='libro')||null,base:BASE,lavoro:fs.existsSync(S+'/lavoro/index.html'),scouting:fs.existsSync(S+'/scouting/index.html')?['',...fs.readdirSync(S+'/scouting').filter(x=>!x.includes('.')).map(x=>x+'/')]:null});
 for(const p in O){fs.mkdirSync(path.dirname(path.join(S,p)),{recursive:true});fs.writeFileSync(path.join(S,p),O[p])}
+// Le pagine scouting e lavoro non passano da genera.js: qui si aggiunge il contatore se manca.
+(function giro(d){for(const x of fs.readdirSync(d,{withFileTypes:true})){const f=path.join(d,x.name);if(x.isDirectory())giro(f);else if(x.name.endsWith('.html')){const h=fs.readFileSync(f,'utf8');if(!/(cerca|visite)\.js/.test(h)&&h.includes('</body>'))fs.writeFileSync(f,h.replace('</body>','<script src="'+path.relative(path.dirname(f),path.join(S,'visite.js')).split(path.sep).join('/')+'" defer></script></body>'))}}})(path.join(S,'scouting'));
 const rotti=[];for(const p in O)if(p.endsWith('.html'))for(const m of O[p].matchAll(/(?:href|src|poster)="([^"#]+)"/g))if(!/^[a-z]+:/i.test(m[1])&&!fs.existsSync(path.join(S,path.dirname(p),m[1])))rotti.push(p+' -> '+m[1]);
 if(rotti.length)stop('link rotti: '+rotti.slice(0,5).join(', '));
 console.log(`OK: ${L.length} articoli nuovi, ${vecchi.length} d'archivio, ${tutti.length-L.length} bozze escluse, ${diario.length} giorni di diario`);
