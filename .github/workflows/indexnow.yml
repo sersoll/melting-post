@@ -1,0 +1,45 @@
+name: Avvisa i motori di ricerca
+# A ogni pubblicazione segnala con IndexNow (Bing, Yandex e altri) le pagine nuove o cambiate.
+on:
+  push:
+    branches: [main]
+    paths: ['**/*.html', '*.html', '.github/workflows/indexnow.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      KEY: ec4f1cd496c1447975003e27fb77ebb5
+      BASE: https://sersoll.github.io/melting-post/
+      PRIMA: ${{ github.event.before }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Segnala le pagine
+        run: |
+          set -euo pipefail
+          sleep 90
+          for i in $(seq 20); do
+            [ "$(curl -fsS "$BASE$KEY.txt" || true)" = "$KEY" ] && break
+            [ "$i" = 20 ] && { echo "Chiave non ancora online"; exit 1; }
+            sleep 20
+          done
+          grep -o '<loc>[^<]*' sitemap.xml | sed 's/<loc>//' | sort -u > tutte.txt
+          if [ -n "$PRIMA" ] && git cat-file -e "$PRIMA^{commit}" 2>/dev/null \
+             && git diff --quiet "$PRIMA" HEAD -- .github; then
+            git diff --name-only --diff-filter=AM "$PRIMA" HEAD -- '*index.html' \
+              | sed "s#index.html\$##; s#^#$BASE#" | sort -u > cambiate.txt
+            comm -12 tutte.txt cambiate.txt > invio.txt
+          else
+            cp tutte.txt invio.txt
+          fi
+          echo "Pagine da segnalare: $(wc -l < invio.txt)"
+          [ -s invio.txt ] || exit 0
+          jq -Rn --arg k "$KEY" --arg b "$BASE" \
+            '{host:"sersoll.github.io",key:$k,keyLocation:($b+$k+".txt"),urlList:[inputs]}' < invio.txt > corpo.json
+          curl -sS --fail-with-body -w '\nRisposta: %{http_code}\n' -H 'Content-Type: application/json; charset=utf-8' \
+            --data @corpo.json https://api.indexnow.org/indexnow
