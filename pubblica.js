@@ -20,6 +20,9 @@ for(const p in O){fs.mkdirSync(path.dirname(path.join(S,p)),{recursive:true});fs
 EN.dopo(S,BASE);
 // Le pagine scouting e lavoro non passano da genera.js: qui si aggiunge il contatore se manca.
 (function giro(d){for(const x of fs.readdirSync(d,{withFileTypes:true})){const f=path.join(d,x.name);if(x.isDirectory())giro(f);else if(x.name.endsWith('.html')){const h=fs.readFileSync(f,'utf8');if(!/(cerca|visite)\.js/.test(h)&&h.includes('</body>'))fs.writeFileSync(f,h.replace('</body>','<script src="'+path.relative(path.dirname(f),path.join(S,'visite.js')).split(path.sep).join('/')+'" defer></script></body>'))}}})(path.join(S,'scouting'));
+// Gioco e lavoro hanno un loro script: qui ricevono la testata aggiornata, con il pulsante Menu sul telefono.
+const TES=O['archivio/index.html'],hd=TES.match(/<header>.*<\/header>/s)[0].replace(' aria-current="page"',''),JSC="<script>document.documentElement.className='js'</script>";
+for(const k of['gioco','lavoro']){const f=path.join(S,k,'index.html');if(!fs.existsSync(f))continue;let h=fs.readFileSync(f,'utf8');h=h.replace(/<header>.*?<\/header>/s,()=>hd.replace(`href="../${k}/index.html"`,`href="../${k}/index.html" aria-current="page"`));if(!h.includes(JSC))h=h.replace('</head>',()=>JSC+'</head>');fs.writeFileSync(f,h)}
 const rotti=[];for(const p in O)if(p.endsWith('.html'))for(const m of O[p].matchAll(/(?:href|src|poster)="([^"#]+)"/g))if(!/^[a-z]+:/i.test(m[1])&&!fs.existsSync(path.join(S,path.dirname(p),m[1])))rotti.push(p+' -> '+m[1]);
 if(rotti.length)stop('link rotti: '+rotti.slice(0,5).join(', '));
 console.log(`OK: ${L.length} articoli nuovi, ${vecchi.length} d'archivio, ${tutti.length-L.length} bozze escluse, ${diario.length} giorni di diario`);
