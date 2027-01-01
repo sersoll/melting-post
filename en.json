@@ -1,0 +1,210 @@
+[
+ {
+  "id": "offside-rule-1925-goals",
+  "it": "fuorigioco-1925-tattica-gol",
+  "tema": "Football",
+  "c": "#c23a15",
+  "k": "#fff",
+  "data": "2027-01-01",
+  "t": "Offside: one rule changed in 1925 and goals jumped 43 percent",
+  "s": "Three opponents became two. Goals exploded in England, until coaches found an answer that still shapes football today.",
+  "b": [
+   "In the 1924-25 season, England's First Division saw 1,192 goals. A year later there were 1,703, in the same number of matches. In between, the offside law had changed.",
+   "## What changed",
+   "Until 1925, an attacker was onside only with at least three opponents between him and the goal line. From the 1925-26 season two were enough, and one of them is usually the goalkeeper. Today's law still rests on that idea.",
+   "The reason was practical. Defenders had learned to step up together and leave forwards offside, and matches were grinding to a halt.",
+   "## The maths",
+   "Both seasons had 462 matches. The average rose from 2.58 to 3.69 goals per game: more than one extra goal every time, or **43 percent more**.",
+   "## How coaches hit back",
+   "With new space behind the defence, the old 2-3-5 pyramid no longer held. At Arsenal, Herbert Chapman pulled a player back into the middle of the defence. The result was the **WM**, a 3-2-2-3 that spells out those two letters when seen from above.",
+   "Football history keeps repeating this pattern: a rule changes, attackers profit, then defenders adapt.",
+   "## And the goals?",
+   "They came back down. By 1937-38 the average had returned to its pre-1925 level. The law changed the numbers for a few years. It changed the way teams defend for good.",
+   "If you could change one law of football today, which would it be?"
+  ],
+  "f": [
+   [
+    "1925-26 Football League, matches and goals (Wikipedia)",
+    "https://en.wikipedia.org/wiki/1925%E2%80%9326_Football_League"
+   ],
+   [
+    "Leicester City, the 1925 offside change",
+    "https://www.lcfc.com/news/amp/2151864"
+   ]
+  ]
+ },
+ {
+  "id": "riemann-hypothesis-computer-proof",
+  "it": "riemann-167-anni",
+  "tema": "Maths",
+  "c": "#2b1bd6",
+  "k": "#fff",
+  "data": "2027-01-01",
+  "t": "Riemann hypothesis: computers say yes, mathematicians still want to know why",
+  "s": "The proof announced on 20 November 2026 passed the automated checks. A human explanation, and the million-dollar prize, are another matter.",
+  "b": [
+   "The Riemann hypothesis, open since 1859, **has a proof that computers accept**. Levent Alpöge, a mathematician at Anthropic, announced it on 20 November 2026 after working with the AI model Claude. It runs to about 17.4 million lines of code.",
+   "## What it is about",
+   "Prime numbers such as 2, 3, 5 and 7 can be divided only by one and by themselves. They look scattered at random, yet taken together they follow a rule. The Riemann hypothesis says how precise that rule is. You can see the scatter for yourself in [the years of a lifetime](2027-prime-number-years).",
+   "## Who checked it",
+   "The code is written in Lean, a language that verifies every logical step. The groups behind Lean and its maths library declared both the statement and the proof correct. At MIT, Andrew Sutherland repeated the check, and others did the same with different programs.",
+   "## What is missing",
+   "An explanation. The result is considered true, Sutherland says, but there is **no argument yet that other mathematicians can follow**. A group has started a project to find one.",
+   "The Clay Institute's million-dollar prize is also some way off. It requires publication in a recognised journal, a two-year wait and acceptance by the community.",
+   "## Banks and Bitcoin",
+   "**The result does not break the codes** that protect bank accounts and cryptocurrencies: nobody knows a way to use it for that.",
+   "Transparency note: this article was prepared with the help of Claude, the same system used for the proof, made by the company Alpöge works for."
+  ],
+  "f": [
+   [
+    "IEEE Spectrum, the proof and the prize criteria",
+    "https://spectrum.ieee.org/riemann-ai-proof"
+   ],
+   [
+    "The Decoder, confirmation from Lean and Mathlib",
+    "https://the-decoder.com/lean-and-mathlib-community-officially-confirms-levent-alpoges-proof-of-the-riemann-hypothesis-is-correct/"
+   ],
+   [
+    "Andrew Sutherland, verification log, MIT",
+    "https://math.mit.edu/~drew/grh/"
+   ]
+  ]
+ },
+ {
+  "id": "2027-prime-number-years",
+  "it": "anno-2027-numero-primo-vita",
+  "tema": "Maths",
+  "c": "#2b1bd6",
+  "k": "#fff",
+  "data": "2027-01-01",
+  "t": "2027 is a prime number: how many prime years fit in a lifetime?",
+  "s": "The new year divides only by one and by itself. I counted the prime years in an 80-year life, and the answer depends on when you were born.",
+  "b": [
+   "The year 2027 is a **prime year**: its number can be divided only by one and by itself. The last one was 2017. The next comes soon, in 2029, and then there is a wait until 2039.",
+   "## Fourteen divisions are enough",
+   "Checking does not mean trying every number up to 2026. If 2027 were the product of two numbers, at least one would be smaller than 46, because 46 times 46 is already 2,116. And only primes need testing, from 2 to 43. That makes fourteen divisions, and none comes out whole.",
+   "## Counting a lifetime",
+   "I took every birth year from 1900 to 2027 and counted the prime years from birth to the 80th birthday. The result runs **from a low of 8 to a high of 13**.",
+   "Someone born in 1910 met 8. Someone born in 1973 can reach 13. If you were born in 2000 you stop at 9, while a baby born in 2027 gets 11.",
+   "Gaps explain the difference. Between 1951 and 1973 there was not a single prime year. Between 1987 and 2003, both included, there were five.",
+   "## Messy, but with a rule",
+   "Prime numbers look random, yet their density can be predicted. Around 2000, about one number in 7.6 is prime. Over 81 years that gives roughly 10.7, and real lives hover around it. How far primes can stray from that prediction is the question behind [the Riemann hypothesis](riemann-hypothesis-computer-proof).",
+   "## What it does not mean",
+   "A prime year brings no luck and changes nothing in nature. With a different calendar, the same year would have a different number. How many prime years have you lived through?"
+  ],
+  "f": [
+   [
+    "Prime Curios, entry for 2027",
+    "https://t5k.org/curios/page.php/2027.html"
+   ],
+   [
+    "Prime number theorem (Wikipedia)",
+    "https://en.wikipedia.org/wiki/Prime_number_theorem"
+   ],
+   [
+    "Melting Post calculation: prime years from birth to age 80, births from 1900 to 2027",
+    ""
+   ]
+  ]
+ },
+ {
+  "id": "viterbo-conclave-roof-removed",
+  "it": "conclave-viterbo-tetto-scoperchiato",
+  "tema": "History",
+  "c": "#e9d8a6",
+  "k": "#3b1f0b",
+  "data": "2027-01-01",
+  "t": "The papal election that took 1,006 days, until a town tore off the roof",
+  "s": "From 1268 to 1271 the cardinals in Viterbo could not agree on a pope. The townspeople locked them in, then removed the roof.",
+  "b": [
+   "Pope Clement IV died in Viterbo, Italy, on 29 November 1268. His successor was chosen on 1 September 1271, **1,006 days later**. No papal election has ever taken longer.",
+   "## Why it dragged on",
+   "About twenty cardinals were split into two camps, one French and one Italian. A two-thirds majority was needed. Neither side could reach it, and neither would give way.",
+   "## A town loses patience",
+   "In the autumn of 1269, after almost a year, the people of Viterbo locked the cardinals inside the papal palace. It was not enough.",
+   "In June 1270 they went further: **they took off the roof and cut the food supply**. Even then it took more than another year.",
+   "## The way out",
+   "In the end the cardinals handed the decision to six of their number. The six named Tebaldo Visconti, who became Gregory X. He reached Viterbo only in February 1272.",
+   "Today we would call it a small committee: when a large group is stuck, first decide who decides.",
+   "## What it left behind",
+   "Gregory X did not want it to happen again. In 1274, at the Council of Lyon, he set out the rules in a document called Ubi periculum. It contains the first official use of the word **conclave**, from the Latin cum clave, locked with a key.",
+   "Does locking people in a room help them decide, or only make them decide badly?"
+  ],
+  "f": [
+   [
+    "Vatican News, the conclave that elected Gregory X (in Italian)",
+    "https://www.vaticannews.va/it/papa/news/2025-05/conclave-gregorio-x-ubi-periculum-archivio-vaticano-papa.html"
+   ]
+  ]
+ },
+ {
+  "id": "merneptah-stele-israel",
+  "it": "stele-merneptah-nome-israele",
+  "tema": "Ancient history",
+  "c": "#4a3f8f",
+  "k": "#fff",
+  "data": "2027-01-01",
+  "t": "The oldest stone to name Israel is Egyptian, and it announces Israel's end",
+  "s": "Some 3,200 years ago a pharaoh had it written that Israel was destroyed. It is the earliest secure mention of the name found so far.",
+  "b": [
+   "Around 1208 BC the pharaoh Merneptah had his victories carved on a granite slab more than three metres high. Among the defeated peoples is a name: Israel.",
+   "**It is the earliest secure mention of that name found so far.** The archaeologist Flinders Petrie discovered the slab in Thebes in 1896. It belongs to the Egyptian Museum in Cairo.",
+   "## What it says",
+   "The text has 28 lines and deals mostly with a war against the Libyans. Only the last two or three concern Canaan, the region where Israel was.",
+   "The message is harsh: Israel is laid waste and its seed is no more. That was a common formula for beaten enemies. In fact, the people did not disappear.",
+   "## A clue in the signs",
+   "In Egyptian writing a small sign goes with a name and tells you what kind of thing it is. Ashkelon and Gezer carry the sign for a city. Israel carries the sign for **a people**: a seated man and woman.",
+   "Many scholars conclude that Israel was then a group of people and not yet a state. Others urge caution, because scribes did not always use those signs precisely. A minority reads a different name altogether.",
+   "## What it proves, and what it does not",
+   "The stone says that a group called Israel existed in that area. It neither confirms nor disproves the stories in the Bible. Would you trust a portrait of a people drawn only by its enemy?"
+  ],
+  "f": [
+   [
+    "Merneptah Stele, text and scholarly debate (Wikipedia)",
+    "https://en.wikipedia.org/wiki/Merneptah_Stele"
+   ],
+   [
+    "Rivista Biblica 2023, on the doubts about the stele (in Italian)",
+    "https://dehoniane.it/contents/rbonline/2023/3/RB%203_2023_281_299_La%20stele%20di%20Merneptah%20e%20i%20dubbi%20del%20biblista_Balzaretti.pdf"
+   ]
+  ]
+ },
+ {
+  "id": "sics-atlas-football-scouting-ai",
+  "it": "sics-atlas-soccerment-6500-partite-mese",
+  "tema": "Football",
+  "c": "#c23a15",
+  "k": "#fff",
+  "data": "2027-01-01",
+  "t": "AI football scouting: one month of matches would take you five years to watch",
+  "s": "Italian company Soccerment says SICS Atlas adds 6,500 matches a month. The maths shows why such tools exist, and what is left for the scout.",
+  "b": [
+   "On 20 August 2026 the Italian sports technology company Soccerment launched **SICS Atlas**, a platform that finds players and match clips from a written question. The company says it adds more than 6,500 matches a month. One person would need over five years of work to watch a single month's supply.",
+   "## Counting the hours",
+   "A match lasts 90 minutes, without added time. So 6,500 matches make **9,750 hours of video**, or about 1,219 eight-hour days. At 220 working days a year, that is five and a half years.",
+   "No club watches everything, of course. But someone, or something, has to decide what is worth watching.",
+   "## What the platform does",
+   "According to the launch statement, Atlas combines video, event data, tracking and physical data. You type a request in plain language and get shortlists, clips and reports. It is said to cover more than 310 competitions and over 90,000 players.",
+   "These figures come from the company. I found no independent test of how accurate the answers are.",
+   "## Who is behind it",
+   "Soccerment was founded by Aldo Comi, a former equity analyst who is now its chief executive. It acquired SICS, a video analysis brand, in 2025, and says it is present in more than 50 countries.",
+   "## What is left for the scout",
+   "An automatic search finds players who match a description. It cannot tell you whether the description was right. Tactics also move on, as they did after [the offside change of 1925](offside-rule-1925-goals). The first job is still to understand the team's problem.",
+   "Transparency note: Melting Post received no payment or request from Soccerment for this article."
+  ],
+  "f": [
+   [
+    "Soccerment, SICS Atlas launch statement, 20 August 2026",
+    "https://webdisclosure.com/press-release/soccerment-group-launches-sics-atlas-the-first-ai-native-football-platform-for-match-analysis-and-scouting-veNRjyBvnB0"
+   ],
+   [
+    "Soccerment newsroom",
+    "https://soccerment.com/company/newsroom"
+   ],
+   [
+    "Melting Post calculation: 6,500 matches of 90 minutes, 8-hour days, 220 days a year",
+    ""
+   ]
+  ]
+ }
+]

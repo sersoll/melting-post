@@ -27,6 +27,6 @@ for a in json.load(sys.stdin):
     y=112
     for x in r:d.text((64,y),x,font=f,fill=a['k']);y+=s*1.14
     im.paste(fav,(64,518),fav);d.text((146,527),'Melting Post',font=T('archivo.ttf',36),fill=a['k'])
-    t='Lo provo, poi ti dico se è vero';g=T('poppins-600.ttf',24);d.text((1136-d.textlength(t,font=g),536),t,font=g,fill=a['k'])
+    t='Claims, checked with numbers' if a['id'].startswith('en-') else 'Lo provo, poi ti dico se è vero';g=T('poppins-600.ttf',24);d.text((1136-d.textlength(t,font=g),536),t,font=g,fill=a['k'])
     im.save(p,quality=86,optimize=True,comment=h);n+=1
 print(f'Anteprime nuove: {n} (in img/a, da pubblicare insieme alle pagine)')

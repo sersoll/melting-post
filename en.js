@@ -1,0 +1,24 @@
+// Sezione inglese (/en/): testi in en.json, chiamata da pubblica.js. pagine() scrive le pagine; dopo() collega le versioni italiane e la mappa.
+const fs=require('fs'),path=require('path');
+const A=JSON.parse(fs.readFileSync(path.join(__dirname,'en.json'),'utf8'));
+const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const riga=s=>e(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\[([^\]]+)\]\(([a-z0-9-]+)\)/g,'<a href="../$2/index.html">$1</a>');
+const dt=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+const alt=(B,en,it)=>`<link rel="alternate" hreflang="en" href="${B}${en}"><link rel="alternate" hreflang="it" href="${B}${it}">`;
+function testa(B,p,u,tit,desc,img,it,art){return`<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${e(tit)}</title><meta name="description" content="${e(desc)}"><meta property="og:title" content="${e(tit)}"><meta property="og:description" content="${e(desc)}"><link rel="canonical" href="${B+p}">${alt(B,p,it)}<meta property="og:url" content="${B+p}"><meta property="og:image" content="${B+img}"><meta property="og:site_name" content="Melting Post"><meta property="og:locale" content="en_GB"><meta property="og:type" content="${art?'article':'website'}"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="${u}img/favicon.png"><link rel="stylesheet" href="${u}stile.css"></head><body>
+<a class="salta" href="#c">Skip to content</a>
+<header><div class="w testa"><a class="logo" href="${u}en/index.html"><img src="${u}img/favicon.png" alt="" width="52" height="52">Melting Post</a><p>Claims, checked with numbers</p></div><nav class="w" aria-label="Sections"><a href="${u}en/index.html"${art?'':' aria-current="page"'}>All articles in English</a><a href="${u}${it}index.html" lang="it" hreflang="it">Italiano</a></nav></header>
+<main id="c">`}
+const piede=u=>`</main><footer><div class="w"><b>Melting Post</b><a href="https://youtube.com/@ilcercalavoro">YouTube</a><a href="https://www.tiktok.com/@invadent.tuu">TikTok</a><a href="https://www.instagram.com/sollazzosergio">Instagram</a><p>By Sergio Sollazzo, Italy. Articles are prepared and translated with the help of AI. Spotted a mistake? Leave a comment on YouTube.</p></div></footer><script src="${u}visite.js" defer></script></body></html>`;
+const card=(a,u)=>`<a class="card" style="--c:${a.c};--k:${a.k}" href="${u}en/${a.id}/index.html"><span>${e(a.tema)}</span><h3>${e(a.t)}</h3><small>${dt(a.data)}</small></a>`;
+exports.elenco=A;
+exports.pagine=(S,B)=>{const w=(p,h)=>{fs.mkdirSync(path.join(S,p),{recursive:true});fs.writeFileSync(path.join(S,p,'index.html'),h)};
+ w('en/',testa(B,'en/','../','Melting Post in English: football, maths and history, checked','Short articles on football, maths and history, with sources and the numbers worked out.','img/anteprima.jpg','',0)+`<h1 class="w sez">Stories checked with numbers</h1><div class="w grid">${A.map(a=>card(a,'../')).join('')}</div>`+piede('../'));
+ for(const a of A){const u='../../',p='en/'+a.id+'/',c=a.b.map(x=>x.startsWith('## ')?`<h2>${riga(x.slice(3))}</h2>`:`<p>${riga(x)}</p>`).join('');
+  const ld=JSON.stringify({'@context':'https://schema.org','@type':'Article',headline:a.t,description:a.s,datePublished:a.data,inLanguage:'en',author:{'@type':'Person',name:'Sergio Sollazzo'},image:B+'img/a/en-'+a.id+'.jpg',publisher:{'@type':'Organization',name:'Melting Post'},mainEntityOfPage:B+p}).replace(/</g,'\\u003c');
+  w(p,testa(B,p,u,a.t,a.s,'img/a/en-'+a.id+'.jpg','articoli/'+a.it+'/',1)+`<div class="top" style="--c:${a.c};--k:${a.k}"><div class="w"><p class="meta">${e(a.tema)}, ${dt(a.data)}</p><h1>${e(a.t)}</h1><p>${e(a.s)}</p><p class="firma">by Sergio Sollazzo</p></div></div><div class="w pezzo"><article>${c}<h2>Sources</h2><ul>${a.f.map(([t,l])=>`<li>${l?`<a href="${e(l)}">${e(t)}</a>`:e(t)}</li>`).join('')}</ul><script type="application/ld+json">${ld}</script></article></div><h2 class="w sez">Read next</h2><div class="w grid">${A.filter(x=>x!=a).sort((x,y)=>(y.tema==a.tema)-(x.tema==a.tema)).slice(0,3).map(x=>card(x,u)).join('')}</div>`+piede(u))}};
+exports.dopo=(S,B)=>{const agg=(f,en,it)=>{const p=path.join(S,f);if(!fs.existsSync(p))return;const h=fs.readFileSync(p,'utf8');if(!h.includes('hreflang="en"'))fs.writeFileSync(p,h.replace('</head>',alt(B,en,it)+'</head>'))};
+ agg('index.html','en/','');for(const a of A)agg('articoli/'+a.it+'/index.html','en/'+a.id+'/','articoli/'+a.it+'/');
+ const m=path.join(S,'sitemap.xml'),x=fs.readFileSync(m,'utf8');if(!x.includes(B+'en/'))fs.writeFileSync(m,x.replace('</urlset>',['',...A.map(a=>a.id+'/')].map(q=>`<url><loc>${B}en/${q}</loc></url>`).join('')+'</urlset>'))};

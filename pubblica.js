@@ -11,11 +11,13 @@ if(L.length+vecchi.length<prima-1)stop(`gli articoli scenderebbero da ${prima} a
 if(!diario.length||!registri.length)stop('diario o registri vuoti');
 for(const a of L)for(const v of[a.video,...(a.altri||[])])if(v&&!fs.existsSync(S+'/video/'+v)){console.error('video mancante, tolto: '+v);if(a.video==v)delete a.video;else a.altri=a.altri.filter(x=>x!=v)}
 // Immagini di condivisione: una per articolo. Se Python o Pillow mancano il sito esce lo stesso con quelle che ci sono.
-const el=JSON.stringify([...L,...vecchi].map(a=>{const[c,k]=G.temi[a.tema]||['#2b1bd6','#fff'];return{id:a.id,titolo:a.titolo,tema:a.tema,c,k}})),ant=()=>require('child_process').spawnSync('python3',[path.join(__dirname,'anteprime.py'),S],{input:el,encoding:'utf8'});
+const EN=require('./en.js');EN.pagine(S,BASE);
+const el=JSON.stringify([...L,...vecchi].map(a=>{const[c,k]=G.temi[a.tema]||['#2b1bd6','#fff'];return{id:a.id,titolo:a.titolo,tema:a.tema,c,k}}).concat(EN.elenco.map(a=>({id:'en-'+a.id,titolo:a.t,tema:a.tema,c:a.c,k:a.k})))),ant=()=>require('child_process').spawnSync('python3',[path.join(__dirname,'anteprime.py'),S],{input:el,encoding:'utf8'});
 let q=ant();if(q.status&&/No module named 'PIL'/.test(q.stderr)){require('child_process').spawnSync('pip',['install','-q','--break-system-packages','pillow']);q=ant()}console.log(q.status?'Anteprime non create: '+(q.stderr||q.error||'').toString().trim().split('\n').pop():q.stdout.trim());
 const AN=S+'/img/a',anteprime=fs.existsSync(AN)?fs.readdirSync(AN).filter(x=>x.endsWith('.jpg')).map(x=>x.slice(0,-4)):[];
 const O=G(L,vecchi,J('pagine.json'),{anteprime,diario,registri,libro:pagine.find(x=>x.tipo=='libro')||null,base:BASE,lavoro:fs.existsSync(S+'/lavoro/index.html'),gioco:fs.existsSync(S+'/gioco/index.html'),scouting:fs.existsSync(S+'/scouting/index.html')?['',...fs.readdirSync(S+'/scouting').filter(x=>!x.includes('.')).map(x=>x+'/')]:null});
 for(const p in O){fs.mkdirSync(path.dirname(path.join(S,p)),{recursive:true});fs.writeFileSync(path.join(S,p),O[p])}
+EN.dopo(S,BASE);
 // Le pagine scouting e lavoro non passano da genera.js: qui si aggiunge il contatore se manca.
 (function giro(d){for(const x of fs.readdirSync(d,{withFileTypes:true})){const f=path.join(d,x.name);if(x.isDirectory())giro(f);else if(x.name.endsWith('.html')){const h=fs.readFileSync(f,'utf8');if(!/(cerca|visite)\.js/.test(h)&&h.includes('</body>'))fs.writeFileSync(f,h.replace('</body>','<script src="'+path.relative(path.dirname(f),path.join(S,'visite.js')).split(path.sep).join('/')+'" defer></script></body>'))}}})(path.join(S,'scouting'));
 const rotti=[];for(const p in O)if(p.endsWith('.html'))for(const m of O[p].matchAll(/(?:href|src|poster)="([^"#]+)"/g))if(!/^[a-z]+:/i.test(m[1])&&!fs.existsSync(path.join(S,path.dirname(p),m[1])))rotti.push(p+' -> '+m[1]);
